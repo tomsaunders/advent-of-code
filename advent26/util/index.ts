@@ -1,7 +1,15 @@
 export { Grid } from "./grid";
 export { Cell } from "./cell";
 
-export type Direction = "North" | "East" | "South" | "West" | "n" | "e" | "s" | "w";
+export type Direction =
+  | "North"
+  | "East"
+  | "South"
+  | "West"
+  | "n"
+  | "e"
+  | "s"
+  | "w";
 export const WALL: string = "#";
 export const SPACE: string = ".";
 export const ON: string = "#";
@@ -15,7 +23,10 @@ export const WHITE: string = "\x1b[37m";
 export const RESET: string = "\x1b[0m";
 
 export function test(a: any, b: any): void {
-  const o = a == b ? `${GREEN}Test pass = ${a}${RESET}` : `${RED}!!Test fail got ${b} wanted ${a}${RESET}`;
+  const o =
+    a == b
+      ? `${GREEN}Test pass = ${a}${RESET}`
+      : `${RED}!!Test fail got ${b} wanted ${a}${RESET}`;
   console.log(o);
 }
 
@@ -99,6 +110,42 @@ export function shoelaceArea(coordinates: XYCoord[]): number {
   return Math.abs(area / 2);
 }
 
-export function picksTheoremArea(interiorPoints: number, boundaryPoints: number): number {
+export function picksTheoremArea(
+  interiorPoints: number,
+  boundaryPoints: number,
+): number {
   return interiorPoints + boundaryPoints / 2 - 1;
+}
+
+type Input = string;
+type ExpectedOuput = string | number;
+export type TestCase = [Input, ExpectedOuput];
+
+export function checkTests(
+  tests: TestCase | TestCase[],
+  runner: (i: Input) => ExpectedOuput,
+): boolean {
+  const cases: TestCase[] = Array.isArray(tests)
+    ? (tests as TestCase[])
+    : [tests as TestCase];
+
+  let success = true;
+  let logs: string[] = [];
+  cases.forEach(([input, expectedOut], i) => {
+    const actualOut = runner(input);
+    if (actualOut !== expectedOut) {
+      success = false;
+      logs.push(
+        `Test ${i} Fail - Expected: ${expectedOut} Actual: ${actualOut}`,
+      );
+    } else {
+      logs.push(`Test ${i} Pass - ${expectedOut}`);
+    }
+  });
+
+  if (!success) {
+    logs.forEach((l) => console.log(l));
+  }
+
+  return success;
 }
