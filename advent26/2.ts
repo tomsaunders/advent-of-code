@@ -9,7 +9,7 @@
  *  1. Loop array, easy calculation for distance of each step.
  *  2. Permute all possible orders of the 6 colours and calculate the highest distance.
  *
- * Keywords: grid, word search
+ * Keywords: permutations
  * References: N/A
  */
 import * as fs from "fs";

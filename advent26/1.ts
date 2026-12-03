@@ -7,7 +7,7 @@
  * Naive:  N/A
  * Solution: Sort, then slice to get top 3 or bottom 3.
  *
- * Keywords:
+ * Keywords: basic
  * References: N/A
  */
 import * as fs from "fs";

@@ -2,14 +2,19 @@
 /**
  * Advent of Code 2026 - Day 3
  *
- * Summary:
- * Escalation:
- * Naive:  N/A
- * Solution:
- *  1.
- *  2.
+ * Summary: Given a map of trees, count the number of squares with a tree on each corner
+ * Escalation: The squares rotate.
+ * Naive:  Test dx, dy from the entire bounds of the grid, -minX to +maxX.
+ * This matched every corner so the count had to be divided by 4.
  *
- * Keywords: grid, word search
+ * Solution:
+ *  1. For each tree, test whether it's the top left square of an square of various sizes
+ *  2. For each tree, test the expanding sizes as a variety of dx, dy attempts.
+ * To only count the square once (if it was the 'top left'),
+ * the range had to be positive dx to the right edge and
+ * negative dy to the top edge.
+ *
+ * Keywords: grid
  * References: N/A
  */
 import * as fs from "fs";
@@ -180,13 +185,10 @@ function part2(input: string): number {
   let count = 0;
 
   trees.forEach((t) => {
-    const toLeftEdge = t.x;
     const toTopEdge = t.y;
     const toRightEdge = map.maxX - t.x;
-    const toBottomEdge = map.maxY - t.y;
-    for (let x = -toLeftEdge; x <= toRightEdge; x++) {
-      for (let y = -toTopEdge; y <= toBottomEdge; y++) {
-        if (x === 0 && y === 0) continue;
+    for (let x = 1; x <= toRightEdge; x++) {
+      for (let y = -toTopEdge; y <= 0; y++) {
         if (isSquare(t, x, y)) {
           count++;
         }
@@ -194,7 +196,7 @@ function part2(input: string): number {
     }
   });
 
-  return count / 4;
+  return count;
 }
 
 if (checkTests(test1, part1)) {
