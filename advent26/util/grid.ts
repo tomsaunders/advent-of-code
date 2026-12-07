@@ -32,7 +32,7 @@ export class Grid {
     y: number,
     z: number,
     type: string,
-    cellCreator?: CellCreator
+    cellCreator?: CellCreator,
   ): Cell {
     const c = cellCreator
       ? cellCreator(this, x, y, z, type)
@@ -125,7 +125,7 @@ export class Grid {
 
   public breadthFirst(
     from: Cell,
-    getOpenNeighbours?: (c: Cell) => Cell[]
+    getOpenNeighbours?: (c: Cell) => Cell[],
   ): void {
     if (!getOpenNeighbours) {
       getOpenNeighbours = (c: Cell) => c.openNeighbours;
@@ -149,7 +149,7 @@ export class Grid {
   public shortestPath(
     from: Cell,
     to: Cell,
-    getOpenNeighbours?: (c: Cell) => Cell[]
+    getOpenNeighbours?: (c: Cell) => Cell[],
   ): number {
     if (!getOpenNeighbours) {
       getOpenNeighbours = (c: Cell) => c.openNeighbours;
@@ -222,7 +222,7 @@ export class Grid {
 
   public static fromLines(
     input: string | string[],
-    cellCreator?: CellCreator
+    cellCreator?: CellCreator,
   ): Grid {
     const lines = Array.isArray(input) ? input : input.split("\n");
 
@@ -258,5 +258,34 @@ export class Grid {
 
   public findByType(type: string): Cell | undefined {
     return this.cells.find((c) => c.type === type);
+  }
+
+  public renderTable(): string {
+    // output HTML table
+    let out = "<table><tr>";
+
+    for (let x = this.minX; x <= this.maxX; x++) {
+      out += `<td class='bold'>${x}</td>`;
+    }
+    out += "</tr>";
+
+    for (let y = this.minY; y <= this.maxY; y++) {
+      out += "<tr>";
+      out += `<td class='bold'>${y}</td>`;
+
+      for (let x = this.minX; x <= this.maxX; x++) {
+        const cell = this.getCell(x, y);
+        if (cell) {
+          out += `<td class='cell' data-code="${cell.code}">${cell.code}}</td>`;
+        } else {
+          out += `<td class='empty'></td>`;
+        }
+      }
+
+      out += "</tr>";
+    }
+
+    out += "</table>";
+    return out;
   }
 }
