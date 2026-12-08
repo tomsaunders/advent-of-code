@@ -15,7 +15,7 @@
 import * as fs from "fs";
 import { Cell, checkTests, Grid, TestCase } from "./util";
 const input = fs.readFileSync("input.txt", "utf8");
-const test: string = "";
+const test: string = ``;
 const test1: TestCase[] = [[test, 0]];
 const test2: TestCase[] = [[test, 0]];
 

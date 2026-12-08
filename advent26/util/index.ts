@@ -149,3 +149,7 @@ export function checkTests(
 
   return success;
 }
+
+export function splitCoord(str: string): [number, number] {
+  return str.split(",").map(mapNum) as [number, number];
+}
