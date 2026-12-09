@@ -150,6 +150,36 @@ export function checkTests(
   return success;
 }
 
+export async function checkTestsAsync(
+  tests: TestCase | TestCase[],
+  runner: (i: Input) => Promise<ExpectedOuput>,
+): Promise<boolean> {
+  const cases: TestCase[] = Array.isArray(tests)
+    ? (tests as TestCase[])
+    : [tests as TestCase];
+
+  let success = true;
+  let logs: string[] = [];
+  for (let i = 0; i < cases.length; i++) {
+    const [input, expectedOut] = cases[i];
+    const actualOut = await runner(input);
+    if (actualOut !== expectedOut) {
+      success = false;
+      logs.push(
+        `Test ${i} Fail - Expected: ${expectedOut} Actual: ${actualOut}`,
+      );
+    } else {
+      logs.push(`Test ${i} Pass - ${expectedOut}`);
+    }
+  }
+
+  if (!success) {
+    logs.forEach((l) => console.log(l));
+  }
+
+  return success;
+}
+
 export function splitCoord(str: string): [number, number] {
   return str.split(",").map(mapNum) as [number, number];
 }
